@@ -537,7 +537,7 @@ def _resolve_potential(bd: Dict, override: str | None) -> str:
     relative paths resolve against the current working directory. The file must
     exist — we never fabricate a machine-specific path.
     """
-    p = override or bd["potential_file"]
+    p = override or bd.get("potential_file")
     if not p:
         raise SystemExit(
             "ERROR: no potential file for --relax. Pass --potential /path "
@@ -593,7 +593,7 @@ def main() -> None:
                         help="minimum PBC pair separation in A (random mode; default: config)")
     parser.add_argument("--seed", type=int, default=None,
                         help="RNG seed for random mode (unused for checkerboard)")
-    args = parser.parse_args(sys.argv[2:])  # skip 'periodic_system_generator bulk-defects'
+    args = parser.parse_args(sys.argv[2:])  # skip 'pykmc_tools.periodic_system_generator bulk-defects'
 
     # Apply CLI overrides.
     if args.a is not None:
@@ -700,6 +700,8 @@ def main() -> None:
             print("\nrelax requested but no .data written "
                   "(set write_lammps_data=True); skipping relaxation.")
         else:
+            if args.lmp and not Path(args.lmp).exists():
+                sys.exit(f"ERROR: LAMMPS binary not found: {args.lmp}")
             lmp_path = args.lmp or find_lammps_binary()
             if lmp_path is None:
                 print("\nWARNING: no LAMMPS binary found; skipping relaxation. "

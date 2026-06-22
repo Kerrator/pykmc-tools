@@ -209,7 +209,7 @@ def main() -> None:
         "--potential", type=str, default=None,
         help="Path to potential file (default: from config.MINIMIZE)",
     )
-    args = parser.parse_args(sys.argv[2:])  # skip 'periodic_system_generator minimize'
+    args = parser.parse_args(sys.argv[2:])  # skip 'pykmc_tools.periodic_system_generator minimize'
 
     # Resolve input directory
     indir = Path(args.indir) if args.indir else Path(cfg.SLAB["outdir"])
@@ -218,7 +218,7 @@ def main() -> None:
 
     # Resolve potential (must exist; never fabricate a cwd-relative path)
     min_cfg = cfg.MINIMIZE
-    potential = args.potential or min_cfg["potential_file"]
+    potential = args.potential or min_cfg.get("potential_file")
     if not potential:
         sys.exit(
             "ERROR: no potential file. Pass --potential /path/to/potential.eam "

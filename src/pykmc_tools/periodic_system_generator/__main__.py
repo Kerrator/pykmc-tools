@@ -4,6 +4,10 @@ CLI entry point for the Periodic System Generator.
 Usage:
     python -m pykmc_tools.periodic_system_generator single-crystal
     python -m pykmc_tools.periodic_system_generator grain-boundary
+    python -m pykmc_tools.periodic_system_generator slab
+    python -m pykmc_tools.periodic_system_generator minimize
+    python -m pykmc_tools.periodic_system_generator vacancies
+    python -m pykmc_tools.periodic_system_generator bulk-defects
 """
 
 import sys

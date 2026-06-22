@@ -10,7 +10,7 @@ grids, and explicit composition lists.
 
 Usage
 -----
-    python generate_single_crystal.py
+    python -m pykmc_tools.periodic_system_generator single-crystal
 
 Output
 ------

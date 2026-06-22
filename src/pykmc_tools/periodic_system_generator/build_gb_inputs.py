@@ -8,7 +8,7 @@ calculation — all driven by config.py.
 
 Usage
 -----
-    python build_gb_inputs.py
+    python -m pykmc_tools.periodic_system_generator grain-boundary
 
 Output (written to config.GB_PARAMS["outdir"])
 ------
