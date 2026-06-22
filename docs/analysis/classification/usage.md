@@ -139,9 +139,12 @@ cell 07 (z-layer + floating-atom). Don't reorder them.
 
 ### Family assignment status enum
 
+The `assignment_status` column takes one of three values:
+
 - `accepted` — a predicate matched a registered family. Feeds the rate table.
-- `audit_override` — a user override applied via the event viewer. Feeds the
-  rate table.
+- `excluded` — the event was removed from the rate table (e.g. via an
+  audit-override mechanism applied through the event viewer, recorded in the
+  `audit_excluded` column). Does NOT feed the rate table.
 - `unresolved` — no family matched. Reported, but does NOT feed the rate table.
 
 ### Bucket IDs

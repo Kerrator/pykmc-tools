@@ -42,8 +42,7 @@ compiling anything:
 
 ```bash
 pykmc-kmos-export info \
-    --catalogue path/to/classified_events_with_families.csv \
-    --temperature 500
+    --catalogue path/to/classified_events_with_families.csv
 ```
 
 With kmos installed, you can then compile and run the project through the kmos
