@@ -42,7 +42,7 @@ if COMPUTE_ML_DESCRIPTORS:
         # Cell vectors from trajectory frame 0.
         # generate_ideal_sites and build_surface_neighbour_list expect cell as
         # a 3-element scalar array [Lx, Ly, Lz] (the diagonal), not the full 3x3
-        # matrix. See Analysis/build_rate_table.py:120-121 for the convention.
+        # matrix. See build_rate_table.py:120-121 for the convention.
         try:
             atoms0 = ase_read(sp_path / 'trajkmc.xyz', index=0)
             sim_cells[sp] = list(atoms0.cell.array.diagonal())

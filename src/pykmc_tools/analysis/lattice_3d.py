@@ -2,7 +2,7 @@
 
 Added as Stage A of the 2D->3D refactor. All functions are pure
 (no global state, no file I/O), take numpy/scalar inputs, and return
-plain dicts/arrays. Unit-tested in Analysis/tests/.
+plain dicts/arrays. Unit-tested in tests/.
 
 See docs/3D_MIGRATION_NOTE.md for the conceptual rationale.
 """

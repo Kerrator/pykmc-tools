@@ -19,7 +19,7 @@ Produces diagnostic outputs for a single simulation:
 
 This script is useful for inspection and single-simulation diagnostics. The
 authoritative cross-simulation lattice KMC inputs live in
-Analysis/lattice_event_classification/ and are built from global trajectory
+lattice_event_classification/ and are built from global trajectory
 states by build_rate_table.py, not from the local-cluster projections here.
 
 Usage:
@@ -48,7 +48,7 @@ from scipy.spatial import cKDTree
 
 # 3D-first helpers (Stage A of 2D->3D refactor). Re-exported here so downstream
 # code can `from lattice_map_events import compute_3d_site_graph` alongside the
-# legacy imports. See docs/3D_MIGRATION_NOTE.md and Analysis/lattice_3d.py.
+# legacy imports. See docs/3D_MIGRATION_NOTE.md and lattice_3d.py.
 from pykmc_tools.analysis.lattice_3d import (  # noqa: E402,F401
     assign_3d_site_classes,
     assign_direction_family,
@@ -97,7 +97,7 @@ _install_pandas_pickle_compat()
 MOVE_THRESHOLD = 0.5   # Å — atom considered "moved" if displaced more than this
 DIST_TOLERANCE = 0.5   # Å — tolerance for matching displacement to lattice distances
 
-# Physical/analysis constants — single source in Analysis/_paths.py (KMCConfig).
+# Physical/analysis constants — single source in _paths.py (KMCConfig).
 # A_NI is a default; trajectory detection may override the lattice constant.
 from pykmc_tools.analysis._paths import (  # noqa: E402
     A_NI,

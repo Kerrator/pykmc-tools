@@ -56,11 +56,11 @@ Usage:
     python build_rate_table.py
 
 Output:
-    Analysis/lattice_event_classification/rate_lookup_table.csv
+    lattice_event_classification/rate_lookup_table.csv
         authoritative environment-dependent rate catalogue for lattice KMC
-    Analysis/lattice_event_classification/mapped_1nn_steps.csv
+    lattice_event_classification/mapped_1nn_steps.csv
         step-level global vacancy mapping used to build the rate catalogue
-    Analysis/lattice_event_classification/rate_lookup_plots.png
+    lattice_event_classification/rate_lookup_plots.png
 """
 
 import re

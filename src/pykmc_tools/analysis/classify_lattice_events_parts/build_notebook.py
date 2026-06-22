@@ -1,7 +1,7 @@
 """Build / split the ``classify_lattice_events.ipynb`` notebook.
 
 This script is the sync bridge between the master notebook
-(``Analysis/classify_lattice_events.ipynb``) and the editable part files
+(``classify_lattice_events.ipynb``) and the editable part files
 living alongside this script.
 
 Usage

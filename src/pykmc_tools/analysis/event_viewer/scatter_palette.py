@@ -1,14 +1,14 @@
 """Move-type palette and classification thresholds for the scatter view.
 
 Values are copied (not imported) from
-`Analysis/classify_lattice_events_parts/09_displacement.py` and
-`Analysis/lattice_map_events.py` so the Dash app does not need to import
+`classify_lattice_events_parts/09_displacement.py` and
+`lattice_map_events.py` so the Dash app does not need to import
 numbered notebook parts at runtime.
 """
 
 from __future__ import annotations
 
-# Lattice thresholds — single source in Analysis/_paths.py (KMCConfig).
+# Lattice thresholds — single source in _paths.py (KMCConfig).
 from pykmc_tools.analysis._paths import A_NI, NN1_DIST, NN2_DIST  # noqa: E402
 
 LAYER_CHANGE_DZ = 1.0           # Å — out-of-plane threshold for layer change

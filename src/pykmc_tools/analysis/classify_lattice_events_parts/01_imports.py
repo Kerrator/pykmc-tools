@@ -72,7 +72,7 @@ OUT_DIR = CLASSIFICATION_DIR
 OUT_DIR.mkdir(exist_ok=True)
 DATA_ROOT = data_research() / '100Ni'   # resolves PYKMC_KMC_ROOT at run-time
 
-# BARRIER_CUTOFF imported from Analysis._paths (KMCConfig) — single source.
+# BARRIER_CUTOFF imported from pykmc_tools.analysis._paths (KMCConfig) — single source.
 kB = 8.617333e-5      # eV/K — Boltzmann constant (used by ml_descriptors and arrhenius)
 
 # All event types for iteration

@@ -3,12 +3,12 @@
 Run from the repo root with the pykmc venv active::
 
     python -m pykmc_tools.analysis.schematic_viewer.cli \\
-        --npz Analysis/blender_viewer/renders/showreel/npz/event_<...>.npz \\
+        --npz blender_viewer/renders/showreel/npz/event_<...>.npz \\
         --view z \\
-        --out-dir Analysis/schematic_viewer/renders
+        --out-dir schematic_viewer/renders
 
 Outputs a PNG (300 dpi) and a PDF (vector) side-by-side. The default
-output directory is ``Analysis/schematic_viewer/renders``.
+output directory is ``schematic_viewer/renders``.
 
 This is the *only* module in :mod:`pykmc_tools.analysis.schematic_viewer` that emits
 console output. Library callers should use
@@ -245,7 +245,7 @@ def _cli() -> None:
     parser.add_argument("--barrier-ev", type=float, default=None,
                         help="override the saddle panel's Ea label")
     parser.add_argument("--out-dir", type=Path, default=None,
-                        help="default: Analysis/schematic_viewer/renders/")
+                        help="default: schematic_viewer/renders/")
     parser.add_argument("--active-idx", default=None,
                         help="comma-separated indices to colour yellow; "
                              "overrides auto-detection")

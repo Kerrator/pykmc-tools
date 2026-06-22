@@ -52,7 +52,7 @@ in the CLI before pyplot import, so headless / cluster runs work out of the box.
 | `--side {forward,backward}` | `forward` | Which direction of the event to render. |
 | `--show-cell` | off | Currently a no-op (the npz lacks cell info); emits a `FutureWarning`. |
 | `--barrier-ev BARRIER_EV` | — | Override the saddle panel's Ea label. |
-| `--out-dir OUT_DIR` | `Analysis/schematic_viewer/renders/` | Output directory. |
+| `--out-dir OUT_DIR` | `schematic_viewer/renders/` | Output directory. |
 | `--active-idx ACTIVE_IDX` | (auto) | Comma-separated indices to colour yellow; overrides auto-detection. |
 | `--coord-thr COORD_THR` | `9` | Undercoordination threshold. |
 | `--rnei RNEI` | `3.5` | 1NN cutoff radius (Å). |

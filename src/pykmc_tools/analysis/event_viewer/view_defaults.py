@@ -5,7 +5,7 @@ Plotly camera (eye, center, up) for a specific event. The next time
 anyone opens that event the camera opens at the saved angle instead of
 Plotly's auto-fit.
 
-Storage: ``Analysis/lattice_event_classification/view_defaults.json``,
+Storage: ``lattice_event_classification/view_defaults.json``,
 keyed by ``f"{composition}|{nvac}|{temp:.1f}|{idx_ref}"`` (matches the
 audit_log primary key shape but joined as a single string for JSON).
 
