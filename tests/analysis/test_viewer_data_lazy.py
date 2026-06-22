@@ -22,3 +22,9 @@ def test_discover_runs_default_root_calls_data_research(monkeypatch, tmp_path):
     mod = importlib.import_module("pykmc_tools.analysis.event_viewer.data")
     importlib.reload(mod)
     assert isinstance(mod.discover_runs(), list)
+
+
+def test_event_viewer_app_has_main():
+    pytest.importorskip("dash")
+    mod = importlib.import_module("pykmc_tools.analysis.event_viewer.app")
+    assert callable(mod.main)

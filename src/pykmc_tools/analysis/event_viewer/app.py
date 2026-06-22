@@ -2556,7 +2556,13 @@ def shutdown_server(armed):
     return "Shutting down…"
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Launch the Dash event viewer (port from EVENT_VIEWER_PORT, default 8050)."""
     import os
+
     port = int(os.environ.get("EVENT_VIEWER_PORT", "8050"))
     app.run(debug=False, port=port)
+
+
+if __name__ == "__main__":
+    main()
