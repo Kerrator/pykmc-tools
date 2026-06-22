@@ -87,7 +87,7 @@ Installing the package exposes these console scripts:
 | `pykmc-kmos-export` | `kmos` | Export a classified catalogue to a kmos on-lattice model. |
 | `pykmc-event-viewer` | `viewer` | Launch the interactive Dash 3D event-audit viewer. |
 | `pykmc-schematic` | `analysis` | Render 2D schematics of classified events. |
-| `pykmc-blender-prepare` | `blender` | Prepare per-event scene data for the Blender pipeline. |
+| `pykmc-blender-prepare` | `analysis` | Prepare per-event scene data for the Blender pipeline (reads `reference_table.pickle` via pandas). |
 | `pykmc-blender-showreel` | `blender` | Render the Blender event-animation showreel. |
 
 The classification and rate-table tools read simulation outputs from a KMC data

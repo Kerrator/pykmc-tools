@@ -10,8 +10,9 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SCAN_DIRS = ("src", "docs", "tests", ".github")
-SCAN_SUFFIXES = (".py", ".md", ".toml", ".sh", ".lmp", ".cfg", ".ini", ".yml", ".yaml")
+SCAN_DIRS = ("src", "docs", "tests", "examples", ".github")
+SCAN_SUFFIXES = (".py", ".md", ".toml", ".sh", ".lmp", ".cfg", ".ini", ".yml", ".yaml",
+                 ".ipynb", ".csv", ".json")
 SELF = Path(__file__).resolve()
 
 # Substrings that must never appear in a shipped file (case-insensitive).
