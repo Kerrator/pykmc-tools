@@ -14,12 +14,24 @@ LAMMPS NEB needs one MPI rank per replica. We use a binary invocation:
 The LAMMPS binary must be rebuilt with the REPLICA package, and ``mpirun``
 must be the OpenMPI that liblammps and mpi4py are linked against (otherwise
 ``MPI_Allreduce`` can segfault). Locations are configured at runtime via the
-environment variables documented under "Hard-coded paths" below.
+environment variables documented under "Machine-specific paths" below.
 
 The bundled LAMMPS Python bindings typically omit REPLICA, so we drive NEB
 via the binary rather than the Python API. This is a minor departure from
 the original plan's "Python API" choice, forced by that build excluding the
 REPLICA package.
+
+Bring-your-own binaries
+-----------------------
+This module ships no machine-specific paths. The caller supplies the LAMMPS
+binary, MPI launcher, and EAM potential, either as call arguments or via
+environment variables:
+
+* ``PYKMC_LMP``     -- LAMMPS binary built with the REPLICA package (else
+  ``lmp``/``lmp_mpi`` are looked up on ``PATH``).
+* ``PYKMC_MPIRUN``  -- MPI launcher matching the LAMMPS/mpi4py OpenMPI build
+  (default ``mpirun``; set e.g. ``srun`` on clusters).
+* ``PYKMC_EAM``     -- EAM potential file covering the event's elements.
 
 Subset NEB with frozen outer shell
 -----------------------------------
@@ -43,39 +55,43 @@ import numpy as np
 from pykmc_tools.analysis.blender_viewer.data import EventPair, EventSide
 
 # ---------------------------------------------------------------------------
-# Machine-specific paths (configured via environment variables)
+# Machine-specific paths (configured via environment variables / call args)
 # ---------------------------------------------------------------------------
-#   PYKMC_LMP_BINARY  : LAMMPS binary built with the REPLICA package
-#   PYKMC_LMP_LIB_DIR : directory holding liblammps (added to DYLD_LIBRARY_PATH)
-#   PYKMC_MPIRUN      : mpirun matching the LAMMPS/mpi4py OpenMPI build
-#   PYKMC_NEB_POTENTIALS : os.pathsep-separated list of candidate EAM potentials
-
-LMP_BINARY = Path(os.environ.get("PYKMC_LMP_BINARY", "lmp_mpi"))
-LMP_LIB_DIR = Path(os.environ["PYKMC_LMP_LIB_DIR"]) if os.environ.get("PYKMC_LMP_LIB_DIR") else None
-MPIRUN = Path(os.environ.get("PYKMC_MPIRUN", "mpirun"))
-
-# Candidate EAM potentials for pure-Ni events, configured via the
-# PYKMC_NEB_POTENTIALS env var. For alloys a different pair_style/file is
-# needed; resolved by element set at call time.
-_POTENTIAL_CANDIDATES: list[Path] = [
-    Path(p) for p in os.environ.get("PYKMC_NEB_POTENTIALS", "").split(os.pathsep) if p
-]
+#   PYKMC_LMP    : LAMMPS binary built with the REPLICA package
+#   PYKMC_MPIRUN : mpirun matching the LAMMPS/mpi4py OpenMPI build
+#   PYKMC_EAM    : EAM potential file covering the event's elements
 
 
-def _resolve_potential(elements: set[str]) -> tuple[Path, str]:
-    """Pick a potential file appropriate for ``elements``.
+def _find_lmp_binary() -> "str | None":
+    """LAMMPS binary: ``PYKMC_LMP`` env (if it exists) else ``lmp``/``lmp_mpi`` on PATH."""
+    env = os.environ.get("PYKMC_LMP")
+    if env and Path(env).exists():
+        return env
+    for name in ("lmp", "lmp_mpi"):
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
 
-    Returns (path, pair_style_name). NiAlH_jea supports Ni, Al, H via
-    ``eam/alloy``. For pure Ni events (our default) the same file works
-    with ``pair_coeff * * <file> Ni``.
-    """
-    if elements.issubset({"Ni", "Al", "H"}):
-        for p in _POTENTIAL_CANDIDATES:
-            if p.exists():
-                return p, "eam/alloy"
-    raise RuntimeError(
-        f"no suitable potential for elements {elements}; add to _POTENTIAL_CANDIDATES"
-    )
+
+def _default_mpirun() -> str:
+    """MPI launcher: ``PYKMC_MPIRUN`` env var, else ``mpirun``."""
+    return os.environ.get("PYKMC_MPIRUN", "mpirun")
+
+
+def _resolve_potential(elements, potential):
+    """Resolve the EAM potential for ``elements`` (path via arg or ``PYKMC_EAM``)."""
+    path = potential or os.environ.get("PYKMC_EAM")
+    if not path:
+        raise RuntimeError(
+            "no EAM potential supplied; pass potential=... or set PYKMC_EAM"
+        )
+    p = Path(path)
+    if not p.exists():
+        raise FileNotFoundError(p)
+    if set(elements).issubset({"Ni", "Al", "H"}):
+        return p, "eam/alloy"
+    raise RuntimeError(f"potential {p} does not cover elements {elements}")
 
 
 # ---------------------------------------------------------------------------
@@ -298,9 +314,10 @@ def run_neb_for_side(
     ftol: float = 0.05,
     n_iter_stage1: int = 2000,
     n_iter_stage2: int = 1000,
-    mpirun: Path = MPIRUN,
-    lmp_binary: Path = LMP_BINARY,
-    lmp_lib_dir: Path | None = LMP_LIB_DIR,
+    mpirun: str | Path | None = None,
+    lmp_binary: str | Path | None = None,
+    lmp_lib_dir: Path | None = None,
+    potential: str | Path | None = None,
     overwrite: bool = True,
 ) -> dict:
     """Run NEB for one forward-or-backward event side. Returns diagnostics."""
@@ -309,13 +326,19 @@ def run_neb_for_side(
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Validate binary + library
-    if not lmp_binary.exists():
-        raise FileNotFoundError(lmp_binary)
+    # Resolve machine-specific binaries from args, then environment.
+    mpirun = mpirun or _default_mpirun()
+    lmp_binary = lmp_binary or _find_lmp_binary()
+    if lmp_binary is None:
+        raise FileNotFoundError(
+            "LAMMPS binary not found; set PYKMC_LMP or pass lmp_binary=..."
+        )
+    mpirun = Path(mpirun)
+    lmp_binary = Path(lmp_binary)
 
     # Build type order (alphabetical — matches pyKMC convention).
     elements = sorted(set(side.types))
-    potential_path, pair_style = _resolve_potential(set(elements))
+    potential_path, pair_style = _resolve_potential(set(elements), potential)
 
     # Write initial / final data files.
     initial_data = out_dir / "initial.data"
@@ -372,11 +395,15 @@ def run_neb_for_side(
         "-log", "log.lammps",
         "-screen", "none",
     ]
-    result = subprocess.run(cmd, cwd=out_dir, env=env, capture_output=True, text=True)
+    neb_log = out_dir / "neb_run.log"
+    with open(neb_log, "w") as log_fh:
+        result = subprocess.run(cmd, cwd=out_dir, env=env, stdout=log_fh,
+                                stderr=subprocess.STDOUT, text=True)
     if result.returncode != 0:
-        tail = "\n".join(result.stderr.splitlines()[-20:])
+        tail = "\n".join(neb_log.read_text().splitlines()[-20:])
         raise RuntimeError(
-            f"NEB failed (exit {result.returncode}) in {out_dir}:\n{tail}"
+            f"NEB failed (exit {result.returncode}) in {out_dir}; "
+            f"see {neb_log}:\n{tail}"
         )
 
     # Parse the 11 per-replica dumps.
