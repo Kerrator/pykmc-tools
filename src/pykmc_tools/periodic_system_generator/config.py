@@ -163,7 +163,7 @@ COHESIVE_ENERGY: Optional[float] = None   # e.g., -4.45 for Ni with this EAM
 # =====================================================================
 # 9. SLAB SETTINGS
 # =====================================================================
-# Used by `python -m periodic_system_generator slab`
+# Used by `python -m pykmc_tools.periodic_system_generator slab`
 # Generates a slab from the single-crystal bulk with surface + step edge.
 SLAB = {
     "surface": [0, 0, 1],          # Miller index for surface normal (001)
@@ -180,7 +180,7 @@ SLAB = {
 # =====================================================================
 # 10. MINIMIZATION SETTINGS
 # =====================================================================
-# Used by `python -m periodic_system_generator minimize`
+# Used by `python -m pykmc_tools.periodic_system_generator minimize`
 # Runs LAMMPS CG minimization on generated .data files.
 MINIMIZE = {
     "potential_file": None,                         # REQUIRED: pass --potential or set your EAM potential path
@@ -194,7 +194,7 @@ MINIMIZE = {
 # =====================================================================
 # 11. VACANCY SETTINGS
 # =====================================================================
-# Used by `python -m periodic_system_generator vacancies`
+# Used by `python -m pykmc_tools.periodic_system_generator vacancies`
 # Creates surface vacancy variants from slab structures.
 VACANCIES = {
     "nvac_list": [1],                  # just 1 vacancy for basin validation
@@ -205,7 +205,7 @@ VACANCIES = {
 # =====================================================================
 # 12. BULK DEFECTS SETTINGS
 # =====================================================================
-# Used by `python -m periodic_system_generator bulk-defects`
+# Used by `python -m pykmc_tools.periodic_system_generator bulk-defects`
 # Builds a large periodic FCC Ni cube with 4 monovacancies + 4 <100>
 # split-dumbbell self-interstitials (SIAs), one defect near each octant
 # center (box cut at 0.5x/0.5y/0.5z).  Vac/SIA are assigned by a 3-D
