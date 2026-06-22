@@ -21,6 +21,17 @@ classifiers = [
 dependencies = ["numpy", "ase"]
 
 [project.optional-dependencies]
+analysis = ["pandas", "scipy", "matplotlib", "scikit-learn"]
+viewer = ["dash", "plotly", "pandas", "scipy", "matplotlib", "scikit-learn"]
+kmos = ["pydantic>=2"]
+blender = []
+notebook = ["ipywidgets", "nbformat", "ipython"]
+all = [
+    "pandas", "scipy", "matplotlib", "scikit-learn",
+    "dash", "plotly",
+    "pydantic>=2",
+    "ipywidgets", "nbformat", "ipython",
+]
 dev = ["pytest"]
 
 [project.scripts]
@@ -35,3 +46,10 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+"pykmc_tools.analysis" = [
+    "lattice_event_classification/*.json",
+    "lattice_event_classification/*.csv",
+]
+"pykmc_tools.analysis.event_viewer" = ["assets/*"]
