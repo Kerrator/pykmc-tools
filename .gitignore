@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# Generated structures / run artifacts
+single_crystal_outputs/
+slab_outputs/
+gb_outputs/
+bulk_defects_outputs/
+*.data
+*.dump
+*.log
+log.lammps
+
+# Third-party interatomic potentials — bring your own (see README)
+*.eam
+*.eam.alloy
+*.setfl

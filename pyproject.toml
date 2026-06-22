@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pykmc-tools"
+version = "0.1.0"
+description = "Tools for preparing PyKMC kinetic Monte Carlo simulations. First tool: a periodic crystal-structure generator (alloys, grain boundaries, slabs, bulk defects)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Stephen Kerr" }]
+keywords = ["materials-science", "kinetic-monte-carlo", "lammps", "crystal-structure", "molecular-dynamics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = ["numpy", "ase"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+pykmc-generate = "pykmc_tools.periodic_system_generator.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Kerrator/pykmc-tools"
+Repository = "https://github.com/Kerrator/pykmc-tools"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
