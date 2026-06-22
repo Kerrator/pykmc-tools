@@ -36,13 +36,25 @@ FORBIDDEN = [
 
 
 def _scan_files():
+    seen: set[Path] = set()
+    # Repo-root-level files (non-recursive).
+    for path in REPO_ROOT.iterdir():
+        if path.is_file() and path.suffix in SCAN_SUFFIXES:
+            resolved = path.resolve()
+            if resolved != SELF:
+                seen.add(resolved)
+                yield path
+    # Recursive scan of SCAN_DIRS.
     for d in SCAN_DIRS:
         root = REPO_ROOT / d
         if not root.exists():
             continue
         for path in root.rglob("*"):
-            if path.is_file() and path.suffix in SCAN_SUFFIXES and path.resolve() != SELF:
-                yield path
+            if path.is_file() and path.suffix in SCAN_SUFFIXES:
+                resolved = path.resolve()
+                if resolved != SELF and resolved not in seen:
+                    seen.add(resolved)
+                    yield path
 
 
 def test_no_forbidden_strings():
