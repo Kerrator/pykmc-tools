@@ -62,8 +62,11 @@ def find_lammps_binary() -> str | None:
     should then require the user to pass ``--lmp``.
     """
     env = os.environ.get("PYKMC_LMP")
-    if env and Path(env).exists():
-        return env
+    if env:
+        if Path(env).exists():
+            return env
+        print(f"WARNING: PYKMC_LMP is set to {env!r} but that file does not exist; "
+              "falling back to PATH.", file=sys.stderr)
     for name in ("lmp", "lmp_mpi"):
         found = shutil.which(name)
         if found:
@@ -233,6 +236,8 @@ def main() -> None:
 
     # Find LAMMPS binary
     if args.lmp:
+        if not Path(args.lmp).exists():
+            sys.exit(f"ERROR: LAMMPS binary not found: {args.lmp}")
         lmp_path = args.lmp
     else:
         lmp_path = find_lammps_binary()

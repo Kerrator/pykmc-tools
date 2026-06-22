@@ -1,6 +1,4 @@
 """Tests for portable LAMMPS-binary and MPI-launcher discovery."""
-import os
-
 from pykmc_tools.periodic_system_generator.minimize import (
     default_mpirun,
     find_lammps_binary,
@@ -28,3 +26,14 @@ def test_default_mpirun_env_override(monkeypatch):
 def test_default_mpirun_default(monkeypatch):
     monkeypatch.delenv("PYKMC_MPIRUN", raising=False)
     assert default_mpirun() == "mpirun"
+
+
+def test_find_lammps_binary_bad_env_warns_and_falls_through(tmp_path, monkeypatch, capsys):
+    real = tmp_path / "lmp"
+    real.write_text("#!/bin/sh\n")
+    real.chmod(0o755)
+    monkeypatch.setenv("PYKMC_LMP", str(tmp_path / "nope" / "lmp_mpi"))
+    monkeypatch.setenv("PATH", str(tmp_path))
+    result = find_lammps_binary()
+    assert result == str(real)
+    assert "PYKMC_LMP" in capsys.readouterr().err
