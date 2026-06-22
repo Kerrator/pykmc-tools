@@ -90,9 +90,19 @@ def discover_runs(roots: list[Path] | None = None) -> list[SimInfo]:
     """Walk the supplied roots and return discovered simulation directories.
 
     Duplicates (same path reached via multiple roots) are collapsed.
+
+    When ``roots`` is omitted the KMC data root is resolved lazily. If no data
+    root is configured (no override, no ``PYKMC_KMC_ROOT``, no autodetected
+    ``Data/Research/`` ancestor) the resolution raises and we return no
+    simulations rather than propagating — this keeps ``import`` of the Dash app
+    side-effect-free in a clean room. The viewer then renders its empty state;
+    set ``PYKMC_KMC_ROOT`` to browse runs.
     """
     if roots is None:
-        roots = [data_research()]
+        try:
+            roots = [data_research()]
+        except RuntimeError:
+            return []
     seen: set[Path] = set()
     unique: list[SimInfo] = []
     for root in roots:
