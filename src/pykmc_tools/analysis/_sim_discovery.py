@@ -3,7 +3,7 @@
 Structure: {composition}/{nvac}vac/T{temp}/{coloring}/
 
 Usage:
-    from sim_discovery import find_simulations, sim_label
+    from pykmc_tools.analysis._sim_discovery import find_simulations, sim_label
 
     for sim in find_simulations(Path(".")):
         print(sim_label(sim), sim.path)

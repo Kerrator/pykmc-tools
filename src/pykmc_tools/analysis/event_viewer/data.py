@@ -10,7 +10,6 @@ Responsibilities:
 from __future__ import annotations
 
 import pickle
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -18,20 +17,16 @@ import pandas as pd
 from pandas._libs.arrays import NDArrayBacked
 from pandas.core.arrays.string_ import StringDtype
 
-from pykmc_tools.analysis._paths import (  # noqa: E402
+from pykmc_tools.analysis._paths import (
     CLASSIFIED_CSV,
     CLASSIFIED_WITH_FAMILIES_CSV,
-    DATA_RESEARCH,
-    KMC_ROOT,
+    data_research,
 )
-
-DEFAULT_ROOTS = [DATA_RESEARCH]
-
-# Bring sim_discovery.py onto the import path (it lives next to the simulations).
-if str(DATA_RESEARCH) not in sys.path:
-    sys.path.insert(0, str(DATA_RESEARCH))
-
-from sim_discovery import SimInfo, find_simulations, sim_label  # noqa: E402
+from pykmc_tools.analysis._sim_discovery import (
+    SimInfo,
+    find_simulations,
+    sim_label,
+)
 
 _EVENT_CACHE: dict[str, pd.DataFrame] = {}
 
@@ -97,7 +92,7 @@ def discover_runs(roots: list[Path] | None = None) -> list[SimInfo]:
     Duplicates (same path reached via multiple roots) are collapsed.
     """
     if roots is None:
-        roots = DEFAULT_ROOTS
+        roots = [data_research()]
     seen: set[Path] = set()
     unique: list[SimInfo] = []
     for root in roots:
