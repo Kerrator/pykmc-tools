@@ -36,6 +36,7 @@ dev = ["pytest"]
 
 [project.scripts]
 pykmc-generate = "pykmc_tools.periodic_system_generator.__main__:main"
+pykmc-kmos-export = "pykmc_tools.analysis.kmos_export.cli:main"
 pykmc-classify-events = "pykmc_tools.analysis.lattice_map_events:main"
 pykmc-build-rate-table = "pykmc_tools.analysis.build_rate_table:main"
 
