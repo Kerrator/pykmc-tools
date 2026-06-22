@@ -29,3 +29,9 @@ def test_no_unshipped_htst_module_ref():
     for md in DOCS.rglob("*.md"):
         text = md.read_text(encoding="utf-8")
         assert "pykmc_tools.analysis.htst" not in text, f"{md.name} refs unshipped htst module"
+
+
+def test_readme_lists_analysis():
+    readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
+    assert "pykmc_tools.analysis" in readme, "README missing analysis tools entry"
+    assert 'pip install ".[analysis]"' in readme
