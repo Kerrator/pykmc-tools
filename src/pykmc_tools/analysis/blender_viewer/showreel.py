@@ -53,7 +53,7 @@ from pykmc_tools.analysis._paths import (
     ANALYSIS_ROOT,
     AUDIT_CSV,
     CLASSIFIED_WITH_FAMILIES_CSV,
-    DATA_RESEARCH,
+    data_research,
 )
 
 DEFAULT_ROOT = ANALYSIS_ROOT / "blender_viewer" / "renders" / "showreel"
@@ -181,7 +181,7 @@ def _pick_from_family(group, min_disp_A: float) -> SelectedEvent | None:
             continue
         sim_dir = Path(sim_path)
         if not sim_dir.is_absolute():
-            sim_dir = DATA_RESEARCH / sim_dir
+            sim_dir = data_research() / sim_dir
         pickle_path = sim_dir / "reference_table.pickle"
         if not pickle_path.exists():
             continue
@@ -318,7 +318,7 @@ def select_curated(
             continue
         sim_dir = Path(sim_path)
         if not sim_dir.is_absolute():
-            sim_dir = DATA_RESEARCH / sim_dir
+            sim_dir = data_research() / sim_dir
         pickle_path = sim_dir / "reference_table.pickle"
         if not pickle_path.exists():
             print(f"[select_curated] SKIP idx_ref={idx_ref} — pickle missing at {pickle_path}")
@@ -1179,5 +1179,10 @@ def _cli() -> None:
         run_all(csv_path=args.csv, out_root=args.root, engine=args.engine)
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Console-script entry point for the blender showreel pipeline."""
     _cli()
+
+
+if __name__ == "__main__":
+    main()
