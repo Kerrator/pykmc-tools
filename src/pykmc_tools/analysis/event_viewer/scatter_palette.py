@@ -90,7 +90,7 @@ def color_for(move_type: str) -> str:
 
 
 # Family palette ------------------------------------------------------------
-# Keyed on family_id (see Analysis/families.py FAMILY_REGISTRY). Colors are
+# Keyed on family_id (see pylatkmc.ingest.families FAMILY_REGISTRY). Colors are
 # grouped by mechanism family so related variants read as hue siblings:
 #   greens  — single-atom 1NN in-plane hops (surface / subsurface / bulk)
 #   blues   — 2NN diagonal hops
@@ -123,10 +123,10 @@ def color_for_family(family_id: str) -> str:
 
 
 def _load_family_ids_from_registry() -> list[str]:
-    """Source the canonical family_id order from Analysis/families.py.
+    """Return the canonical family_id order from ``pylatkmc.ingest.families``.
 
-    Falls back to ``FAMILY_COLORS.keys()`` if the registry import fails (e.g.
-    when scatter_palette is imported outside the full Analysis package).
+    Falls back to ``FAMILY_COLORS.keys()`` if the optional ``pylatkmc``
+    package is not installed (the common case for a standalone install).
     """
     try:
         import sys

@@ -28,3 +28,10 @@ def test_event_viewer_app_has_main():
     pytest.importorskip("dash")
     mod = importlib.import_module("pykmc_tools.analysis.event_viewer.app")
     assert callable(mod.main)
+
+
+def test_scatter_palette_no_stale_families_ref():
+    import pykmc_tools.analysis.event_viewer.scatter_palette as sp
+    text = open(sp.__file__).read()
+    assert "families.py" not in text
+    assert sp.ALL_FAMILY_IDS
