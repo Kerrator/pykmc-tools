@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -18,7 +19,13 @@ from pykmc_tools.analysis.blender_viewer.data import (
     load_event_pair_npz,
     mover_displacement,
 )
-from pykmc_tools.analysis.blender_viewer.scene_builder import CameraStyle, Style, build_scene
+
+# ``scene_builder`` imports ``bpy`` at module scope, so it is imported lazily
+# inside ``main`` to keep this module import-safe outside Blender. The
+# ``Style``/``CameraStyle`` annotations below stay valid because
+# ``from __future__ import annotations`` defers their evaluation to strings.
+if TYPE_CHECKING:
+    from pykmc_tools.analysis.blender_viewer.scene_builder import CameraStyle, Style
 
 DEFAULT_RENDERS_DIR = ANALYSIS_ROOT / "blender_viewer" / "renders"
 
@@ -58,7 +65,10 @@ def main(
     """
     import bpy  # noqa: PLC0415
 
-    from pykmc_tools.analysis.blender_viewer.scene_builder import min_pairwise_distance  # noqa: PLC0415
+    from pykmc_tools.analysis.blender_viewer.scene_builder import (  # noqa: PLC0415
+        build_scene,
+        min_pairwise_distance,
+    )
 
     pair = load_event_pair_npz(Path(npz_path))
 
