@@ -145,7 +145,7 @@ ALL_FAMILY_IDS: list[str] = _load_family_ids_from_registry()
 
 
 # Direction palette ---------------------------------------------------------
-# Keyed on `direction_family_3d` (see Analysis/lattice_3d.py
+# Keyed on `direction_family_3d` (see pykmc_tools.analysis.lattice_3d
 # classify_direction_xyz). Colors are intentionally distinct from
 # FAMILY_COLORS (greens/blues/pinks) and CUSTOM_COLORS so the three scatter
 # color modes read as three independent palettes.

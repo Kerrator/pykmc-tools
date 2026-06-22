@@ -198,7 +198,10 @@ def png_sequence_to_mp4(
         "-crf", str(crf),
         str(out_mp4),
     ]
-    return subprocess.run(cmd, check=True, capture_output=True, text=True)
+    log_path = out_mp4.with_suffix(".ffmpeg.log")
+    with open(log_path, "w") as log_fh:
+        return subprocess.run(cmd, check=True, stdout=log_fh,
+                              stderr=subprocess.STDOUT, text=True)
 
 
 # ---------------------------------------------------------------------------

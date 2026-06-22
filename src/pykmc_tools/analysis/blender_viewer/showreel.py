@@ -880,7 +880,10 @@ def compile_showreel(
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", str(crf),
             str(out_path),
         ])
-        subprocess.run(cmd, check=True, capture_output=True, text=True)
+        log_path = out_path.with_suffix(".ffmpeg.log")
+        with open(log_path, "w") as log_fh:
+            subprocess.run(cmd, check=True, stdout=log_fh,
+                           stderr=subprocess.STDOUT, text=True)
         per_event_mp4s.append(out_path)
         rendered_manifest.append(sel)
         print(f"[compile] {sel['family_id']:40s} → {out_path.name}")
@@ -915,7 +918,10 @@ def compile_showreel(
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", str(crf),
         str(out_mp4),
     ]
-    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    log_path = out_mp4.with_suffix(".ffmpeg.log")
+    with open(log_path, "w") as log_fh:
+        subprocess.run(cmd, check=True, stdout=log_fh,
+                       stderr=subprocess.STDOUT, text=True)
     print(f"[compile] showreel → {out_mp4}")
     return out_mp4
 
@@ -936,7 +942,10 @@ def _render_title_card(
         "-c:v", "libx264", "-pix_fmt", "yuv420p",
         str(out_path),
     ]
-    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    log_path = out_path.with_suffix(".ffmpeg.log")
+    with open(log_path, "w") as log_fh:
+        subprocess.run(cmd, check=True, stdout=log_fh,
+                       stderr=subprocess.STDOUT, text=True)
     return out_path
 
 
@@ -1039,7 +1048,10 @@ def draft_render_one(
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
         str(draft_mp4),
     ]
-    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    log_path = draft_mp4.with_suffix(".ffmpeg.log")
+    with open(log_path, "w") as log_fh:
+        subprocess.run(cmd, check=True, stdout=log_fh,
+                       stderr=subprocess.STDOUT, text=True)
     print(f"[draft] MP4 → {draft_mp4}  ({draft_mp4.stat().st_size / 1024 / 1024:.1f} MB)")
     return draft_mp4
 
