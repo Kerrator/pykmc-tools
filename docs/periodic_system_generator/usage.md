@@ -120,28 +120,28 @@ The file `config.py` in the package is the single source of truth. Modify the re
 
 For single-crystal alloys:
 ```bash
-cd <repo-root> (the directory you installed/cloned into)
-python3 -m pykmc_tools.periodic_system_generator single-crystal
+cd <repo-root>  # the directory you installed/cloned into
+python -m pykmc_tools.periodic_system_generator single-crystal
 ```
 
 For grain boundary inputs:
 ```bash
-cd <repo-root> (the directory you installed/cloned into)
-python3 -m pykmc_tools.periodic_system_generator grain-boundary
+cd <repo-root>  # the directory you installed/cloned into
+python -m pykmc_tools.periodic_system_generator grain-boundary
 ```
 
 For slab (with or without step edge):
 ```bash
-cd <repo-root> (the directory you installed/cloned into)
-python3 -m pykmc_tools.periodic_system_generator slab
+cd <repo-root>  # the directory you installed/cloned into
+python -m pykmc_tools.periodic_system_generator slab
 ```
 
 For a bulk defect cell (vacancies + SIA dumbbells):
 ```bash
-cd <repo-root> (the directory you installed/cloned into)
-python3 -m pykmc_tools.periodic_system_generator bulk-defects
+cd <repo-root>  # the directory you installed/cloned into
+python -m pykmc_tools.periodic_system_generator bulk-defects
 # Override almost anything from the CLI without touching config.py, e.g.
-python3 -m pykmc_tools.periodic_system_generator bulk-defects \
+python -m pykmc_tools.periodic_system_generator bulk-defects \
     --assignment random --lat-type diamond --element Si --a 5.431 \
     --ncell 10 --n-vacancies 8 --n-sia 8 --min-sep 15 \
     --sia-direction 110 --half-sep 1.0 --seed 42 --no-relax \
@@ -153,15 +153,15 @@ python3 -m pykmc_tools.periodic_system_generator bulk-defects \
 Run LAMMPS CG minimization on generated `.data` files:
 
 ```bash
-cd <repo-root> (the directory you installed/cloned into)
-python3 -m pykmc_tools.periodic_system_generator minimize
+cd <repo-root>  # the directory you installed/cloned into
+python -m pykmc_tools.periodic_system_generator minimize
 ```
 
 With options:
 ```bash
-python3 -m pykmc_tools.periodic_system_generator minimize --indir path/to/structures
-python3 -m pykmc_tools.periodic_system_generator minimize --lmp /path/to/lmp_mpi
-python3 -m pykmc_tools.periodic_system_generator minimize --potential /path/to/potential.eam
+python -m pykmc_tools.periodic_system_generator minimize --indir path/to/structures
+python -m pykmc_tools.periodic_system_generator minimize --lmp /path/to/lmp_mpi
+python -m pykmc_tools.periodic_system_generator minimize --potential /path/to/potential.eam
 ```
 
 **Config** — edit `config.MINIMIZE`:
@@ -184,14 +184,14 @@ python3 -m pykmc_tools.periodic_system_generator minimize --potential /path/to/p
 Create vacancy variants by removing atoms from the topmost surface layer:
 
 ```bash
-cd <repo-root> (the directory you installed/cloned into)
-python3 -m pykmc_tools.periodic_system_generator vacancies
+cd <repo-root>  # the directory you installed/cloned into
+python -m pykmc_tools.periodic_system_generator vacancies
 ```
 
 With options:
 ```bash
-python3 -m pykmc_tools.periodic_system_generator vacancies --nvac 1 5 10
-python3 -m pykmc_tools.periodic_system_generator vacancies --indir path/to/structures --seed 42
+python -m pykmc_tools.periodic_system_generator vacancies --nvac 1 5 10
+python -m pykmc_tools.periodic_system_generator vacancies --indir path/to/structures --seed 42
 ```
 
 **Config** — edit `config.VACANCIES`:
@@ -327,13 +327,13 @@ VACANCIES = {"nvac_list": list(range(1, 11)), "seed": 42, "layer_tol": 0.5}
 ```
 ```bash
 # 2. Generate slabs
-python3 -m pykmc_tools.periodic_system_generator slab
+python -m pykmc_tools.periodic_system_generator slab
 
 # 3. Minimize with LAMMPS
-python3 -m pykmc_tools.periodic_system_generator minimize
+python -m pykmc_tools.periodic_system_generator minimize
 
 # 4. Create surface vacancies (1-10)
-python3 -m pykmc_tools.periodic_system_generator vacancies
+python -m pykmc_tools.periodic_system_generator vacancies
 
 # Output: slab_outputs/ contains .data, .xyz, *_minimized.xyz, *_1vac.xyz ... *_10vac.xyz
 # Each *_Nvac.xyz is ready to use as pyKMC initial_config.xyz
@@ -359,20 +359,12 @@ Reproduces a loose reference ASE script as one CLI call, with PBC min-image
 distance, seeded RNG, dumbbell-clearance verification, and a clean error if
 the constraints are infeasible:
 ```bash
-python3 -m pykmc_tools.periodic_system_generator bulk-defects \
+python -m pykmc_tools.periodic_system_generator bulk-defects \
     --assignment random --lat-type diamond --element Si --a 5.431 \
     --ncell 10 --n-vacancies 8 --n-sia 8 --min-sep 15 \
     --sia-direction 110 --half-sep 1.0 --seed 42 --no-relax \
     --outdir periodic_system_generator/bulk_defect_outputs/Si_diamond_8vac8sia
 ```
-
-### Batch minimization of alloy sweep (legacy)
-The `random_alloys/` directory contains an older batch minimization workflow:
-1. Generate alloy `.data` files with `single-crystal` command (binary_sweep mode)
-2. Copy files to `random_alloys/`
-3. Run `python random_alloys/run_minimisations.py` — auto-detects element mapping from Masses comments, runs LAMMPS for all `.data` files, writes `summary.csv`
-
-For new workflows, prefer the integrated `minimize` command instead.
 
 ### Common lattice parameters (Angstrom)
 - Ni (FCC): 3.524
