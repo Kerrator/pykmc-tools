@@ -1,6 +1,6 @@
 # Analysis example notebooks
 
-Two runnable notebooks demonstrating the `pykmc_tools.analysis` subpackage. They
+Three runnable notebooks demonstrating the `pykmc_tools.analysis` subpackage. They
 are shipped **output-stripped** and re-namespaced to absolute
 `pykmc_tools.analysis.*` imports, so they import correctly against an installed
 package without any `sys.path` shims.
@@ -9,6 +9,7 @@ package without any `sys.path` shims.
 |---|---|---|
 | [`classify_lattice_events.ipynb`](classify_lattice_events.ipynb) | Load NiAlH simulations, classify lattice events by mechanism, and plot per-type summaries. | `pip install -e ".[analysis,notebook]"` |
 | [`event_viewer.ipynb`](event_viewer.ipynb) | Launch the interactive Dash event viewer inline (or in a tab), and call the figure builders directly. | `pip install -e ".[viewer,notebook]"` |
+| [`simple_event_viewer.ipynb`](simple_event_viewer.ipynb) | Launch the minimal event viewer inline (or in a tab): browse one run's events in 3D with per-event energies, no classification or audit tooling. | `pip install -e ".[viewer,notebook]"` |
 
 ## Data root
 

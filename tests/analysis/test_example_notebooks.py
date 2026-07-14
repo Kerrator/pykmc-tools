@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 EX = Path(__file__).resolve().parents[2] / "examples" / "analysis"
-NOTEBOOKS = ["classify_lattice_events.ipynb", "event_viewer.ipynb"]
+NOTEBOOKS = ["classify_lattice_events.ipynb", "event_viewer.ipynb", "simple_event_viewer.ipynb"]
 BANNED_IMPORTS = ("from Analysis.", "import Analysis", "Analysis._paths",
                   "from _paths", "from lattice_map_events", "from lattice_3d",
                   "from env_fingerprint", "sys.path.insert")
