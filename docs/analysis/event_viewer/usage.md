@@ -42,6 +42,60 @@ inside it — then the ← ↑ → hotkeys work. The notebook uses a distinct po
 default so it doesn't collide with the standalone server if you also have that
 running.
 
+## Simple viewer
+
+For a general audience that just wants to *look* at a run's events — no
+classification, no auditing — there is a second, deliberately minimal app:
+`pykmc_tools.analysis.event_viewer.simple`. It browses the events of one
+simulation in 3D and shows each event's energies. It has **none** of the full
+viewer's descriptor scatter, audit log, classification joins, camera-lock /
+view-defaults, CNA coloring, direction overlays, or keyboard shortcuts.
+
+```bash
+pip install ".[viewer]"
+
+# Discovery mode — lists every run under your data root in a dropdown:
+PYKMC_KMC_ROOT=/path/to/kmc pykmc-event-viewer-simple      # http://127.0.0.1:8060
+# or: python -m pykmc_tools.analysis.event_viewer.simple
+
+# Single-run mode — point it straight at one run directory (or its pickle):
+python -m pykmc_tools.analysis.event_viewer.simple --run /path/to/run
+python -m pykmc_tools.analysis.event_viewer.simple \
+    --run /path/to/run_a --run /path/to/run_b            # repeat for a few runs
+```
+
+The port defaults to `$SIMPLE_EVENT_VIEWER_PORT` then `8060`; `--port` and
+`--host` override it. `--run` accepts a run directory or a direct
+`reference_table.pickle` path and may be repeated.
+
+Inside Jupyter, run the bundled `examples/analysis/simple_event_viewer.ipynb`
+top-to-bottom to embed this viewer inline (it uses a distinct port so it won't
+collide with the standalone server).
+
+**Controls**
+
+| Control | What it does |
+|---|---|
+| **Run** | Dropdown of discovered runs (or a fixed label when you pass a single `--run`). |
+| **Event** | Dropdown of `#idx — barrier (eV)` for the run, plus **← Prev** / **Next →** to step through in `idx_ref` order. |
+| **Barrier overview** | A small scatter of forward barrier (eV) vs event index. Click a point to jump to that event; the selected event gets a gold ring. |
+| **Frame** | initial / saddle / final (default initial). |
+| **Render** | markers (default) or spheres. |
+| **Overlay: vacancies** | On by default — open diamonds at empty lattice sites. |
+| **Atom radius (Å)** | 0.3 – 3.0, default 1.25 (Ni metallic radius). |
+
+**What it shows** — the same Plotly 3D event figure as the full app (mover
+highlighted, initial → saddle → final path), an info card with the forward
+barrier `Ea`, the reverse barrier (the `energy_barrier` of the `idx_backward`
+event, or *n/a* when it can't be resolved), `ΔE = Ea − Ea_rev`, the rate `k`
+(s⁻¹), the mover displacement `dra` (Å), the mover element and atom index, and
+the atom count — plus a mini energy profile through initial → saddle → final.
+
+Use the full [audit viewer](#kmc-event-viewer--usage-guide) instead when you
+need move-type classification, the descriptor scatter, or to record audit
+verdicts; reach for the simple viewer when you only want to browse geometry and
+energies.
+
 ## 3D viewer controls
 
 | Control | What it does |

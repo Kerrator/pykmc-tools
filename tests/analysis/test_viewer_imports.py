@@ -30,6 +30,7 @@ IMPORT_SAFE = [
 
 DASH_MODULES = [
     "pykmc_tools.analysis.event_viewer.app",
+    "pykmc_tools.analysis.event_viewer.simple",
     "pykmc_tools.analysis.event_viewer.plots",
     "pykmc_tools.analysis.event_viewer.scatter",
     "pykmc_tools.analysis.event_viewer.spheres",

@@ -36,6 +36,7 @@ def test_blender_showreel_main_zero_arg():
 def test_viewer_scripts_declared():
     scripts = tomllib.loads((REPO / "pyproject.toml").read_text())["project"]["scripts"]
     assert scripts["pykmc-event-viewer"] == "pykmc_tools.analysis.event_viewer.app:main"
+    assert scripts["pykmc-event-viewer-simple"] == "pykmc_tools.analysis.event_viewer.simple:main"
     assert scripts["pykmc-schematic"] == "pykmc_tools.analysis.schematic_viewer.cli:_cli"
     assert scripts["pykmc-blender-prepare"] == "pykmc_tools.analysis.blender_viewer.prepare:main"
     assert scripts["pykmc-blender-showreel"] == "pykmc_tools.analysis.blender_viewer.showreel:main"

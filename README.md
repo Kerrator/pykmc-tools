@@ -86,6 +86,7 @@ Installing the package exposes these console scripts:
 | `pykmc-build-rate-table` | `analysis` | Build an on-lattice rate-lookup table from the classified events. |
 | `pykmc-kmos-export` | `kmos` | Export a classified catalogue to a kmos on-lattice model. |
 | `pykmc-event-viewer` | `viewer` | Launch the interactive Dash 3D event-audit viewer. |
+| `pykmc-event-viewer-simple` | `viewer` | Launch the minimal Dash 3D event viewer (browse one run's events and energies; no audit/scatter). |
 | `pykmc-schematic` | `analysis` | Render 2D schematics of classified events. |
 | `pykmc-blender-prepare` | `analysis` | Prepare per-event scene data for the Blender pipeline (reads `reference_table.pickle` via pandas). |
 | `pykmc-blender-showreel` | `blender` | Render the Blender event-animation showreel. |
